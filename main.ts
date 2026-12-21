@@ -84,8 +84,8 @@ await runBot({
       if (multiple >= 4) sellFraction = 1;
       else if (multiple >= 2.2 && !coin.tookProfit) sellFraction = 0.6;
       else if (coin.peakValue >= cost * 1.6 && value <= coin.peakValue * 0.65) sellFraction = 1;
-      else if (multiple <= 0.55) sellFraction = 1;
-      else if (heldSlots > 12000 && multiple < 1.25) sellFraction = 1;
+      else if (multiple <= 0.65) sellFraction = 1;
+      else if (heldSlots > 6000 && multiple < 1.25) sellFraction = 1;
       if (sellFraction > 0) {
         const amount = (holding.token_amount * BigInt(Math.round(sellFraction * 100))) / 100n;
         if (amount > 0n) {
@@ -109,12 +109,12 @@ await runBot({
         if (coin.firstPrice <= 0 || price <= 0) continue;
         const runup = price / coin.firstPrice;
         const crowd = coin.buyers.size;
-        if (crowd < 16) continue;
-        if (coin.buySol < 2.5) continue;
-        if (coin.sellSol > coin.buySol * 0.25) continue;
+        if (crowd < 24) continue;
+        if (coin.buySol < 5) continue;
+        if (coin.sellSol > coin.buySol * 0.15) continue;
         if (realSol < 1.5 || realSol > 60) continue;
-        if (runup < 1.8 || runup > 12) continue;
-        if (batch.slot - coin.firstSlot > 20000) continue;
+        if (runup < 2 || runup > 8) continue;
+        if (batch.slot - coin.firstSlot > 12000) continue;
         const score = crowd * Math.min(coin.buySol, 20) * Math.min(runup, 6);
         // Revision after sizing check: a slightly smaller first clip keeps
         // powder dry for a second crowd-confirmed coin in the same hour.
